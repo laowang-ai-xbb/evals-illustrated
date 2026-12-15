@@ -1,4 +1,4 @@
-# Hamel 教你做 AI Evals（AI Evals FAQ 图解版）
+# 硅谷大牛教你做 AI Evals（AI Evals FAQ 图解版）
 
 > Hamel Husain 与 Shreya Shankar《AI Evals: Everything You Need to Know》的零基础中文图解教程。62 问 FAQ 重组为 14 节课，45 张术语白话卡，82 道自测题，单文件 HTML，双端适配，离线可用。
 
