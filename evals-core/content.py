@@ -3,7 +3,7 @@
    知识源：hamel.dev/blog/posts/evals-faq/（Hamel Husain & Shreya Shankar, 2026-09-18）
    62 问 FAQ：错误分析四步法 / 二元评估 / LLM judge 验证 / CI 与生产双轨"""
 
-BRAND = 'Hamel 教你做 AI Evals'
+BRAND = '硅谷大牛教你做 AI Evals'
 WM = "Hamel · AI Evals FAQ"
 
 # AI 质量实验室配色：电光蓝 / 青 / 荧光绿 / 警示红 / 冷灰
