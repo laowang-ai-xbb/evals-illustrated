@@ -22,7 +22,7 @@ t('图解都有 role=img + aria-label', (HTML.match(/<svg role="img" aria-label=
 t('术语表 40 行', (HTML.match(/<tr><td>/g) || []).length >= 40);
 t('含 JSON-LD LearningResource', /"@type": "LearningResource"/.test(HTML));
 t('JSON-LD 指向原文 citation', /evals-faq/.test(HTML));
-t('标题正确', /Hamel 教你做 AI Evals/.test(HTML));
+t('标题与 lead 新文案', /硅谷大牛教你做 AI Evals/.test(HTML) && HTML.includes('把硅谷大牛 Hamel 与 Shreya 的 AI Evals 实战方法拆成一条零基础学习路线') && !/Hamel 教你做 AI Evals/.test(HTML));
 t('无障碍课程地图', /data-a11y-map/.test(HTML));
 t('键盘跳转链接', /skip-link/.test(HTML));
 t('aria-live 播报区', /id="a11yLive"/.test(HTML));
