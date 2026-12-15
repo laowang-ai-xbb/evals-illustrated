@@ -1,0 +1,36 @@
+# Hamel 教你做 AI Evals（AI Evals FAQ 图解版）
+
+> Hamel Husain 与 Shreya Shankar《AI Evals: Everything You Need to Know》的零基础中文图解教程。62 问 FAQ 重组为 14 节课，45 张术语白话卡，82 道自测题，单文件 HTML，双端适配，离线可用。
+
+- **在线阅读**: https://laowang-ai-xbb.github.io/evals-illustrated/
+- **原作**: https://hamel.dev/blog/posts/evals-faq/
+- **作者**: 老王AI瞎bb (https://github.com/laowang-ai-xbb)
+- **协议**: MIT（原作署名归 Hamel Husain 与 Shreya Shankar）
+- **语言**: 简体中文
+- **难度**: 零基础，不要求编程经验
+
+## 课程结构
+
+### 起步 · 是什么怎么开始
+- c0 先说人话：Evals 是什么（模型跑分 vs 产品评估）
+- c1 最低配起步：30 分钟看 20 条数据
+- c2 错误分析：全书最重要的一件事（四步法）
+
+### 出题 · 数据与标准
+- c3 要多少数据？按阶段给数（100 条 / 100-200 条 / 考卷 100+）
+- c4 只要「过/挂」，不要 1-5 分（二元评估）
+- c5 LLM judge：让 AI 替你盯（验收 TPR/TNR）
+- c6 现成指标是个坑（幻觉分数只能当探照灯）
+- c7 谁来标数据？仁慈独裁者
+
+### 运行与专项
+- c8 评估工具：自己造，别硬凑
+- c9 两套考场：CI 上线前与生产监控上线后
+- c10 护栏和评估器：一快一慢
+- c11 专项考场：RAG / 编码 Agent / Agent 工作流
+- c12 组合拳：LLM 帮忙，人拍板
+- c13 收尾：记住这三句
+
+## 核心概念
+
+error analysis（错误分析）, open coding（开放编码）, failure taxonomy（失败清单）, theoretical saturation（理论饱和）, binary eval（二元评估）, LLM-as-a-Judge, TPR/TNR（抓失败/放正确）, benevolent dictator（仁慈独裁者）, Cohen's Kappa, guardrails（护栏）, CI evals, production monitoring（生产监控）, transition failure matrix（转换失败矩阵）, synthetic data（合成数据）, criteria drift（标准漂移）, Recall@k, N-1 testing
