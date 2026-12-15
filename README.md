@@ -1,6 +1,6 @@
 <div align="center">
 
-# Hamel 教你做 AI Evals
+# 硅谷大牛教你做 AI Evals
 
 **基于 Hamel Husain 与 Shreya Shankar 的《AI Evals: Everything You Need to Know》，把已有 5000+ 学员的 AI Evals 课程方法论，拆成一条零基础也能跟走的中文图解学习路线。**
 
