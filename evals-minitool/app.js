@@ -162,7 +162,7 @@
     for(var i=0;i<arr.length;i++){if(arr[i].top<=y)cur=arr[i].id;else break}
     $$('.sidebar a').forEach(function(a){a.classList.toggle('active',a.getAttribute('href')==='#'+cur)});
     var title=$('#appbarTitle');
-    if(title){var lb=$('.sidebar a.active .lbl');title.textContent=lb?lb.textContent:'Hamel 教你做 AI Evals'}
+    if(title){var lb=$('.sidebar a.active .lbl');title.textContent=lb?lb.textContent:'硅谷大牛教你做 AI Evals'}
     var top=$('#toTop');if(top)top.classList.toggle('show',window.scrollY>600);
     var fab=$('#noteFab');if(fab)fab.classList.toggle('show',window.scrollY>600);
   }
@@ -413,7 +413,7 @@ var NOTE_COVER_IMG='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAA
     var W=vb[2]||760,H=vb[3]||420;
     clone.setAttribute('width',W);clone.setAttribute('height',H);
     var bg=getComputedStyle(document.body).getPropertyValue('background-color')||'#f5f6fa';
-    var capText=cap?cap.textContent.trim():'Hamel 教你做 AI Evals';
+    var capText=cap?cap.textContent.trim():'硅谷大牛教你做 AI Evals';
     var svgStr=new XMLSerializer().serializeToString(clone);
     var html='<svg xmlns="http://www.w3.org/2000/svg" width="'+W+'" height="'+(H+88)+'">'+
       '<rect width="100%" height="100%" fill="'+(bg.trim()||'#fff')+'"/>'+
@@ -439,7 +439,7 @@ var NOTE_COVER_IMG='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAA
       ctx.drawImage(img,pad,pad+20,info.w,info.h);
       ctx.fillStyle='#101828';ctx.font='800 26px -apple-system,system-ui,sans-serif';
       ctx.textAlign='center';
-      ctx.fillText('Hamel 教你做 AI Evals',cv.width/2,info.h+pad+20+46);
+      ctx.fillText('硅谷大牛教你做 AI Evals',cv.width/2,info.h+pad+20+46);
       ctx.fillStyle='#667085';ctx.font='600 20px -apple-system,system-ui,sans-serif';
       ctx.fillText('零基础图解 · 我正在学',cv.width/2,info.h+pad+20+78);
       cb(cv)
@@ -479,7 +479,7 @@ var NOTE_COVER_IMG='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAA
         writeTemp(mini,url,function(fp){
           var media=fp?{url:fp}:{url:url};
           mini.postNote({
-            title:'Hamel 教你做 AI Evals',
+            title:'硅谷大牛教你做 AI Evals',
             content:'学到这里卡住了？这张图讲明白了「'+(fig.closest('figure').querySelector('.cap')||{textContent:''}).textContent.replace(/^图\s*[\d\-]+\s*/,'').slice(0,60)+'」。零基础图解课，一起学。',
             pageType:'photo_publish',
             mediaInfo:{image_resources:[media]}
@@ -501,7 +501,7 @@ var NOTE_COVER_IMG='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAA
       if(mini&&typeof mini.postNote==='function'){
         mini.postNote({
           title:'我的 AI 智能体学习笔记',
-          content:'刚学完《Hamel 教你做 AI Evals》，记点心得：',
+          content:'刚学完《硅谷大牛教你做 AI Evals》，记点心得：',
           pageType:'photo_publish',
           mediaInfo:{image_resources:[{url:NOTE_COVER_IMG}]}
         }).then(function(){toast('已为你打开发布页')}).catch(function(){toast('发布未完成，再试试')})
@@ -527,7 +527,7 @@ var NOTE_COVER_IMG='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAA
   function courseName(id){return (window.__lessonName&&window.__lessonName(id))||id}
   function recText(id){
     var name=courseName(id);
-    return '我在学《Hamel 教你做 AI Evals》，这篇「'+name+'」讲得特别透：图解+白话，零基础也能看懂。推荐你也看看 → '
+    return '我在学《硅谷大牛教你做 AI Evals》，这篇「'+name+'」讲得特别透：图解+白话，零基础也能看懂。推荐你也看看 → '
   }
   var ICON_SHARE='<path d="M12 2C6.48 2 2 6.48 2 12c0 4.1 2.47 7.61 6 9.16-.08-.78-.16-1.97.03-2.82.17-.72 1.1-4.6 1.1-4.6s-.28-.56-.28-1.39c0-1.3.76-2.28 1.7-2.28.8 0 1.19.6 1.19 1.32 0 .8-.51 2.01-.78 3.13-.22.94.47 1.7 1.39 1.7 1.67 0 2.95-1.76 2.95-4.3 0-2.25-1.61-3.82-3.92-3.82-2.67 0-4.23 2-4.23 4.07 0 .8.31 1.67.7 2.14.08.09.09.18.07.27-.07.31-.24.98-.27 1.11-.04.18-.14.22-.33.13-1.25-.58-2.03-2.4-2.03-3.86 0-3.14 2.28-6.03 6.58-6.03 3.45 0 6.14 2.46 6.14 5.76 0 3.43-2.17 6.2-5.17 6.2-1.01 0-1.96-.53-2.29-1.15l-.62 2.37c-.22.87-.83 1.96-1.24 2.62.93.29 1.92.45 2.94.45 5.52 0 10-4.48 10-10S17.52 2 12 2z"/>';
   var ICON_LINK='<path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92s2.92-1.31 2.92-2.92-1.31-2.92-2.92-2.92z"/>';
@@ -785,7 +785,7 @@ var NOTE_COVER_IMG='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAA
       var send=function(fp){
         mini.postNote({
           title:'我看懂了 AI Evals',
-          content:'在《Hamel 教你做 AI Evals》全书自测拿到 '+lastCert.right+'/'+lastCert.total+'，段位：Evals 内行。零基础图解课，你也来试试。',
+          content:'在《硅谷大牛教你做 AI Evals》全书自测拿到 '+lastCert.right+'/'+lastCert.total+'，段位：Evals 内行。零基础图解课，你也来试试。',
           pageType:'photo_publish',
           mediaInfo:{image_resources:[{url:fp||url}]}
         }).then(function(){toast('已为你打开发布页')}).catch(function(){toast('发布未完成，再试试')})
@@ -839,9 +839,9 @@ var NOTE_COVER_IMG='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAA
 
   /* ===== 三卡分享：结课卡/成绩单/满分金卡 ===== */
   var SHARE_COPY={
-    finish:{title:'我的结课认证 · AI Evals 图解课',content:'我看完《Hamel 教你做 AI Evals》全部课程，拿到结课认证！AI 时代，我已超越 98% 的人。零基础图解课，你也来。'},
-    score:{title:'我的成绩单 · AI Evals 图解课',content:'《Hamel 教你做 AI Evals》全书自测成绩出炉！AI 时代，我已超越 99% 的人。你也来测测。'},
-    gold:{title:'满分金卡 · AI Evals 图解课',content:'满分！《Hamel 教你做 AI Evals》金卡到手，AI 时代，我已超越 99.9% 的人'}
+    finish:{title:'我的结课认证 · AI Evals 图解课',content:'我看完《硅谷大牛教你做 AI Evals》全部课程，拿到结课认证！AI 时代，我已超越 98% 的人。零基础图解课，你也来。'},
+    score:{title:'我的成绩单 · AI Evals 图解课',content:'《硅谷大牛教你做 AI Evals》全书自测成绩出炉！AI 时代，我已超越 99% 的人。你也来测测。'},
+    gold:{title:'满分金卡 · AI Evals 图解课',content:'满分！《硅谷大牛教你做 AI Evals》金卡到手，AI 时代，我已超越 99.9% 的人'}
   };
   function wt2(m,url,cb){
     if(m&&typeof m.writeTempFile==='function'){m.writeTempFile({data:url},function(r){cb(r&&r.filePath?r.filePath:null)})}
@@ -986,7 +986,7 @@ var NOTE_COVER_IMG='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAA
       '<div class="cert-star" aria-hidden="true">E</div>'+
       '<div class="cert-kicker">PERFECT SCORE · 满分荣耀</div>'+
       '<h3>满分！你已经摸到 Evals 内行的门了</h3>'+
-      '<p class="cert-name">Hamel 教你做 AI Evals</p>'+
+      '<p class="cert-name">硅谷大牛教你做 AI Evals</p>'+
       '<p>19 题全对。这份图解课的所有要点，你已经一个不落地收进了脑子里。</p>'+
       '<div class="cert-beat">🏆 AI 时代，你已超越 99.9% 的人</div><br><button type="button" class="cert-share" data-certshare="gold">📤 分享满分卡</button>'+
       '<div class="cert-seal">满分 · 金卡</div></div>';
