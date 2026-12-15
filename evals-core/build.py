@@ -12,8 +12,8 @@ from content import ANSWERS
 from extra_bank import CH1, CH2, CH3, ALL as EXTRA
 from mobile_figs import make_mobile_figure
 
-TITLE = 'Hamel 教你做 AI Evals｜零基础图解教程'
-SHORT = 'Hamel 教你做 AI Evals'
+TITLE = '硅谷大牛教你做 AI Evals｜零基础图解教程'
+SHORT = '硅谷大牛教你做 AI Evals'
 DESC = ('Hamel Husain 与 Shreya Shankar《AI Evals: Everything You Need to Know》中文零基础图解版：'
         '错误分析四步法 + 二元评估 + LLM judge 验收 + CI 与生产双轨。62 问 FAQ 重组为 14 课。')
 SRC_URL = 'https://hamel.dev/blog/posts/evals-faq/'
@@ -86,13 +86,13 @@ s = s.replace('<b>20</b><span>节课程</span>', '<b>14</b><span>节课程</span
 s = s.replace('<b>20</b><span>张原创图解</span>', '<b>14</b><span>张原创图解</span>')
 s = s.replace('<b>60</b><span>张术语卡</span>', '<b>45</b><span>张术语卡</span>')
 s = re.sub(r'<p class="lead">.*?</p>',
-           '<p class="lead">把 Hamel 与 Shreya 的 AI Evals 实战方法拆成一条零基础学习路线：'
+           '<p class="lead">把硅谷大牛 Hamel 与 Shreya 的 AI Evals 实战方法拆成一条零基础学习路线：'
            '先看失败、再出考卷、judge 验收后上岗。课程已有 5000+ 学员，来自 500+ 公司；'
            '从「看 20 条数据」讲到「护栏怎么配」，不需要编程基础。</p>',
            s, count=1, flags=re.S)
 s = s.replace('目标 · 从 0 到看懂大企业怎么落地 AI Agent',
               '目标 · 从 0 到看懂 AI 产品到底好不好用')
-s = re.sub(r'(<h1[^>]*>).*?(</h1>)', r'\1Hamel 教你做 AI Evals\2', s, count=1, flags=re.S)
+s = re.sub(r'(<h1[^>]*>).*?(</h1>)', r'\1硅谷大牛教你做 AI Evals\2', s, count=1, flags=re.S)
 
 # ---------- 5. 课程正文 ----------
 a = s.index('<section class="lesson" id="c0">')
@@ -243,8 +243,8 @@ s = s.replace("title:'我看懂了大厂怎么落地 AI'", "title:'我看懂了 
 s = s.replace("title:'我看懂了怎么造 AI Agent'", "title:'我看懂了 AI Evals'")
 s = s.replace('段位：FDE 预备役', '段位：Evals 内行')
 s = s.replace('段位：Agent 架构师预备役', '段位：Evals 内行')
-s = s.replace('我看到你在读《Anthropic FDE教你在大厂落地 AI 智能体》', '我看到你在读《Hamel 教你做 AI Evals》')
-s = s.replace('我看到你在读《Anthropic 教你造 AI Agent》', '我看到你在读《Hamel 教你做 AI Evals》')
+s = s.replace('我看到你在读《Anthropic FDE教你在大厂落地 AI 智能体》', '我看到你在读《硅谷大牛教你做 AI Evals》')
+s = s.replace('我看到你在读《Anthropic 教你造 AI Agent》', '我看到你在读《硅谷大牛教你做 AI Evals》')
 s = s.replace("'Anthropic FDE 团队'", "'Hamel & Shreya'")
 s = s.replace("'Anthropic'", "'Hamel & Shreya'")
 s = s.replace('你距离Anthropic团队更近了', '你离 Evals 内行更近了')
