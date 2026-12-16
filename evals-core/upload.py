@@ -5,9 +5,11 @@
 完成上传后设置仓库简介、topics 与 GitHub Pages。不会输出 token。
 """
 import base64
+import http.client
 import json
 import os
 import subprocess
+import time
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -16,7 +18,8 @@ import urllib.request
 def gh_token():
     out = subprocess.run(
         ["git", "credential", "fill"],
-        input="protocol=https\nhost=github.com\n\n", capture_output=True, text=True
+        input="protocol=https\nhost=github.com\n\n", capture_output=True, text=True,
+        check=True, timeout=15
     ).stdout
     for line in out.splitlines():
         if line.startswith("password="):
@@ -51,20 +54,26 @@ def _decode(raw):
 
 
 def api(url, method="GET", data=None):
-    req = urllib.request.Request(url, method=method)
-    req.add_header("Authorization", "token " + TOKEN)
-    req.add_header("Accept", "application/vnd.github+json")
-    req.add_header("User-Agent", "WorkBuddy-Evals-Deploy")
-    req.add_header("X-GitHub-Api-Version", "2022-11-28")
-    body = None
-    if data is not None:
-        body = json.dumps(data, ensure_ascii=False).encode("utf-8")
-        req.add_header("Content-Type", "application/json")
-    try:
-        with urllib.request.urlopen(req, body, timeout=60) as response:
-            return response.status, _decode(response.read())
-    except urllib.error.HTTPError as exc:
-        return exc.code, _decode(exc.read())
+    body = json.dumps(data, ensure_ascii=False).encode("utf-8") if data is not None else None
+    for attempt in range(3):
+        req = urllib.request.Request(url, data=body, method=method)
+        req.add_header("Authorization", "token " + TOKEN)
+        req.add_header("Accept", "application/vnd.github+json")
+        req.add_header("User-Agent", "WorkBuddy-Evals-Deploy")
+        req.add_header("X-GitHub-Api-Version", "2022-11-28")
+        if data is not None:
+            req.add_header("Content-Type", "application/json")
+        try:
+            with urllib.request.urlopen(req, timeout=60) as response:
+                return response.status, _decode(response.read())
+        except urllib.error.HTTPError as exc:
+            return exc.code, _decode(exc.read())
+        except (http.client.IncompleteRead, ConnectionError, TimeoutError,
+                urllib.error.URLError) as exc:
+            if attempt == 2:
+                return 502, {"message": "network retries exhausted: %s" % exc}
+            time.sleep(1 + attempt)
+    return 502, {"message": "network retries exhausted"}
 
 
 def ensure_repo():
@@ -150,6 +159,7 @@ if __name__ == "__main__":
         ("make_assets.py", "evals-core/make_assets.py", "chore: 图标封面生成"),
         ("pack.py", "evals-core/pack.py", "chore: 打包脚本"),
         ("verify.cjs", "evals-core/verify.cjs", "chore: 回归测试"),
+        ("upload.py", "evals-core/upload.py", "chore: 上传器超时重试与失败退出"),
         ("evals_body.txt", "evals-core/evals_body.txt", "docs: 官方原文备份"),
         ("page.html", "evals-core/page.html", "docs: 原作网页备份"),
         ("图标-Evals-扫描镜-深色.png", "assets/icon-evals-dark.png", "docs: 扫描镜图标深色版"),
